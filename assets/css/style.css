@@ -1,0 +1,394 @@
+/* ================= RESET ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:#F6F4FA;
+    color:#2E2E2E;
+}
+
+/* ================= TOPBAR ================= */
+.topbar{
+    height:64px;
+    background:linear-gradient(135deg,#7E57C2,#9575CD);
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 28px;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+
+.topbar .logo{
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+
+.topbar .user{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+}
+
+.topbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+
+/* ================= LAYOUT ================= */
+.layout{
+    display: flex;
+    margin-top: 64px; /* tinggi topbar */
+    min-height: calc(100vh - 64px);
+    align-items: flex-start; /* ⬅️ INI PENTING */
+}
+
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    width:250px;
+    background:linear-gradient(180deg,#2E294E,#1F1B3A);
+    padding:22px 0;
+}
+
+.sidebar .menu-title{
+    color:#B39DDB;
+    font-size:11px;
+    padding:12px 26px;
+    letter-spacing:1.2px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 26px;
+    color:#ECEAF6;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+    border-left:4px solid transparent;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,.08);
+}
+
+.sidebar a.active{
+    background:rgba(126,87,194,.25);
+    border-left:4px solid #FF8A65;
+    font-weight:600;
+}
+
+.sidebar a.logout{
+    color:#FF8A65;
+}
+
+/* ================= DASHBOARD ================= */
+
+.welcome-box {
+    background: linear-gradient(130deg, #302f31, #8fb5f8);
+    padding: 22px;
+    border-radius: 30px;
+    margin-bottom: 35px;
+    box-shadow: 0 20px 25px rgba(0,0,0,0.2);
+}
+
+.welcome-box h2 {
+    color: #cc09fd;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.welcome-box p {
+    color: #da8484;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.section-title {
+    margin: 20px 0 15px;
+    font-size: 18px;
+    color: #333;
+}
+
+/* CARD STATISTIK */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 40px;
+    color: #7b2cbf;
+}
+
+.card h4 {
+    font-size: 15px;
+    color: #666;
+    margin: 0;
+}
+
+.card p {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0;
+    color: #222;
+}
+
+/* ================= MAIN ================= */
+.main{
+    flex:1;
+    padding: 0 30px 30px;
+}
+
+.main h2{
+    margin-bottom:22px 0;
+    font-size:22px;
+    color:#7E57C2;
+}
+
+/* ================= CARD GRID ================= */
+.wisata-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:26px;
+}
+
+/* ================= BOOKING PAGE ================= */
+.booking-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#F6F4FA;
+    padding:20px;
+}
+
+.booking-card{
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    width: 100%;
+    max-width: 500px;
+}
+
+.booking-card h2{
+    text-align:center;
+    margin-bottom: 25px;
+    color:#7E57C2;
+}
+
+.form-group{
+    margin-bottom: 18px;
+}
+
+.form-group label{
+    display:block;
+    font-size: 14px;
+    color:#555;
+    margin-bottom:6px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    font-size:14px;
+    outline:none;
+    transition:.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#7E57C2;
+}
+
+.btn-detail{
+    display:block;
+    width:100%;
+    padding:12px;
+    background: linear-gradient(135deg,#7E57C2,#9575CD);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:14px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-detail:hover{
+    transform: scale(1.05);
+}
+/* ================= CARD ================= */
+.wisata-item{
+    background:#ffffff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.35s;
+}
+
+.wisata-item:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+.wisata-item img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.wisata-item h3{
+    padding:14px 18px 6px;
+    font-size:17px;
+    color:#2E294E;
+}
+
+.wisata-item p{
+    padding:6px 18px;
+    font-size:13px;
+    color:#555;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.form-card form select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    outline:none;
+    font-size:14px;
+}
+
+.btn-detail{
+    background: linear-gradient(135deg,#7E57C2,#9575CD);
+    color:#fff;
+}
+
+
+/* ================= PRICE ================= */
+.harga{
+    font-weight:600;
+    color:#26A69A;
+}
+
+/* ================= BUTTON ================= */
+.wisata-actions{
+    padding:14px 18px 20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 16px;
+    border-radius:22px;
+    font-size:12px;
+    text-decoration:none;
+    color:#fff;
+    transition:.3s;
+}
+
+.btn-detail{
+    background:linear-gradient(135deg,#7E57C2,#9575CD);
+}
+
+.btn-edit{
+    background:linear-gradient(135deg,#26A69A,#4DB6AC);
+}
+
+.btn-hapus{
+    background:linear-gradient(135deg,#EF5350,#E53935);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* ================= BOOKING PAGE================= */
+.form-card{
+    background:#fff;
+    padding:26px;
+    border-radius:18px;
+    max-width:650px;
+    box-shadow:0 12px 30px rgba(0,0,0,.1);
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:13px;
+    color:#555;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    outline:none;
+    font-size:14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#7E57C2;
+}
+/* ================= FOOTER ================= */
+.footer{
+    margin-top: 50px;
+    padding: 18px 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #fff;
+    background: #7E57C2;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    .sidebar{
+        width:210px;
+    }
+}
