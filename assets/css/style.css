@@ -375,6 +375,46 @@ body{
 .form-group textarea:focus{
     border-color:#7E57C2;
 }
+
+/* ================= ADMIN BOOKING CARDS ================= */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:30px;
+    margin-top:30px;
+    
+}
+
+.card {
+    background:#c9b0df;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 12px 25px rgba(0,0,0,0.12);
+    transition:0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin:0 0 10px 0;
+    font-size:16px;
+    color:#2E294E;
+}
+
+.card p {
+    margin:5px 0;
+    font-size:14px;
+    color:#555;
+}
+.main {
+    flex: 1;
+    padding: 10px 10px 30px 30px; /* atas kanan bawah kiri */
+    text-align: center;
+}
+
+
 /* ================= FOOTER ================= */
 .footer{
     margin-top: 50px;

@@ -1,56 +1,66 @@
 <?php
 session_start();
-include '../config/koneksi.php'; // pastikan file ini berisi $conn
-
-if (isset($_POST['login'])) {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-
-    // Eksekusi query
-    $query = mysqli_query($koneksi, "SELECT * FROM user WHERE username='$username' AND password='$password' LIMIT 1"
-    );
-
-    // Cek jika query error
-    if (!$query) {
-        die("Query Error: " . mysqli_error($koneksi));
-    }
-
-    // Cek apakah user ditemukan
-    if (mysqli_num_rows($query) == 1) {
-        $_SESSION['username'] = $username;
-        header("Location: dashboard.php");
-        exit();
-    } else {
-        $error = "Login gagal! Username atau password salah.";
-    }
+if(!isset($_SESSION['username'])){
+    header("Location: ../login.php");
+    exit();
 }
+
+include '../config/koneksi.php';
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Login Admin</title>
+    <title>Profil Admin - Data Booking</title>
     <link rel="stylesheet" href="../assets/css/style.css">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style_admin_booking.css">
 </head>
 <body>
-    <main style="padding:50px; text-align:center;">
-        <h1>Login Admin</h1>
 
-        <?php 
-        if (isset($error)) {
-            echo '<p style="color:red;">'.$error.'</p>';
+<header class="topbar">
+    <div class="logo">🌍 Web Wisata</div>
+    <div class="user">
+        <?php echo $_SESSION['username']; ?>
+    </div>
+</header>
+
+<div class="layout">
+<main class="main">
+
+    <h2>Data Pengunjung yang Booking</h2>
+
+    <div class="cards">
+        <?php
+        $sql = "SELECT b.id, b.nama_pemesan, t.nama AS tempat, b.tanggal, b.email
+                FROM booking b
+                JOIN tempat_wisata t ON b.tempat_id = t.id
+                ORDER BY b.tanggal DESC";
+
+        $query = mysqli_query($koneksi, $sql);
+
+        if($query) { // cek query berhasil
+            if(mysqli_num_rows($query) > 0) {
+                while($row = mysqli_fetch_assoc($query)) {
+                    echo '<div class="card">';
+                    echo '<h3>'.$row['nama_pemesan'].'</h3>';
+                    echo '<p><strong>Tempat Wisata:</strong> '.$row['tempat'].'</p>';
+                    echo '<p><strong>Tanggal:</strong> '.$row['tanggal'].'</p>';
+                    echo '<p><strong>Email:</strong> '.$row['email'].'</p>';
+                    echo '</div>';
+                }
+            } else {
+                echo '<p>Belum ada pengunjung yang booking.</p>';
+            }
+        } else {
+            echo '<p>Query error: '.mysqli_error($koneksi).'</p>';
         }
         ?>
+    </div>
 
-        <form method="POST">
-            <input type="text" name="username" placeholder="Username" required><br><br>
-            <input type="password" name="password" placeholder="Password" required><br><br>
-            <button type="submit" name="login">
-                <span class="material-icons">login</span> Login
-            </button>
-        </form>
-    </main>
+</main>
+</div>
+
+<?php include '../include/footer.php'; ?>
 </body>
 </html>
